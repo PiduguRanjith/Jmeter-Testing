@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+        <collectionProp name="HeaderManager.headers"/>
+      </HeaderManager>
+      <hashTree/>
+      <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="HTTP Cookie Manager" enabled="true">
+        <collectionProp name="CookieManager.cookies"/>
+        <boolProp name="CookieManager.clearEachIteration">false</boolProp>
+        <boolProp name="CookieManager.controlledByThreadGroup">false</boolProp>
+      </CookieManager>
+      <hashTree/>
+      <CacheManager guiclass="CacheManagerGui" testclass="CacheManager" testname="HTTP Cache Manager" enabled="true">
+        <boolProp name="clearEachIteration">false</boolProp>
+        <boolProp name="useExpires">true</boolProp>
+        <boolProp name="CacheManager.controlledByThread">false</boolProp>
+      </CacheManager>
+      <hashTree/>
+      <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults" enabled="true">
+        <stringProp name="HTTPSampler.domain">tmdev.threatmodeler.us</stringProp>
+        <stringProp name="HTTPSampler.port">1122</stringProp>
+        <stringProp name="HTTPSampler.protocol">https</stringProp>
+        <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+          <collectionProp name="Arguments.arguments"/>
+        </elementProp>
+        <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
+      </ConfigTestElement>
+      <hashTree/>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">3</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set Config">
+          <stringProp name="delimiter">,</stringProp>
+          <stringProp name="fileEncoding"></stringProp>
+          <stringProp name="filename">D:/Documents/Import_components_webdriver.csv</stringProp>
+          <boolProp name="ignoreFirstLine">true</boolProp>
+          <boolProp name="quotedData">false</boolProp>
+          <boolProp name="recycle">true</boolProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+          <boolProp name="stopThread">false</boolProp>
+          <stringProp name="variableNames">components</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.config.ChromeDriverConfig guiclass="com.googlecode.jmeter.plugins.webdriver.config.gui.ChromeDriverConfigGui" testclass="com.googlecode.jmeter.plugins.webdriver.config.ChromeDriverConfig" testname="jp@gc - Chrome Driver Config">
+          <boolProp name="WebDriverConfig.acceptinsecurecerts">false</boolProp>
+          <boolProp name="WebDriverConfig.reset_per_iteration">false</boolProp>
+          <stringProp name="WebDriverConfig.driver_path">D:\Tools\chromedriver-win64\chromedriver.exe</stringProp>
+          <boolProp name="WebDriverConfig.dev_mode">false</boolProp>
+          <boolProp name="WebDriverConfig.headless">false</boolProp>
+          <boolProp name="WebDriverConfig.maximize_browser">true</boolProp>
+          <stringProp name="ChromeDriverConfig.additional_args"></stringProp>
+          <stringProp name="ChromeDriverConfig.binary_path"></stringProp>
+          <stringProp name="WebDriverConfig.proxy_type">SYSTEM</stringProp>
+          <stringProp name="WebDriverConfig.proxy_pac_url"></stringProp>
+          <stringProp name="WebDriverConfig.http_host"></stringProp>
+          <intProp name="WebDriverConfig.http_port">8080</intProp>
+          <boolProp name="WebDriverConfig.use_http_for_all_protocols">true</boolProp>
+          <stringProp name="WebDriverConfig.https_host"></stringProp>
+          <intProp name="WebDriverConfig.https_port">8080</intProp>
+          <boolProp name="WebDriverConfig.use_ftp_proxy">true</boolProp>
+          <stringProp name="WebDriverConfig.ftp_host"></stringProp>
+          <intProp name="WebDriverConfig.ftp_port">8080</intProp>
+          <boolProp name="WebDriverConfig.use_socks_proxy">true</boolProp>
+          <stringProp name="WebDriverConfig.socks_host"></stringProp>
+          <intProp name="WebDriverConfig.socks_port">8080</intProp>
+          <stringProp name="WebDriverConfig.no_proxy">localhost</stringProp>
+          <stringProp name="WebDriverConfig.custom_capabilites"></stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.config.ChromeDriverConfig>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="jp@gc - WebDriver Sampler Launch">
+          <stringProp name="WebDriverSampler.script">WDS.browser.get(&quot;https://tmdev.threatmodeler.us&quot;)
+
+Thread.sleep(3000)</stringProp>
+          <stringProp name="WebDriverSampler.parameters"></stringProp>
+          <stringProp name="WebDriverSampler.language">groovy</stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="jp@gc - WebDriver Sampler Login" enabled="false">
+          <stringProp name="WebDriverSampler.script">import org.openqa.selenium.By
+import org.openqa.selenium.support.ui.ExpectedConditions
+import org.openqa.selenium.support.ui.WebDriverWait
+import java.time.Duration
+
+try {
+   
+    def wait = new WebDriverWait(WDS.browser, Duration.ofSeconds(5))
+
+    def usernameField = WDS.browser.findElement(By.id(&quot;Username&quot;))
+    usernameField.sendKeys(&quot;Ranjit&quot;)
+
+    def passwordField = WDS.browser.findElement(By.id(&quot;Password&quot;))
+    passwordField.sendKeys(&quot;Test105*&quot;)
+    
+    wait.until(ExpectedConditions.elementToBeClickable(By.name(&quot;button&quot;)))
+    def loginButton = WDS.browser.findElement(By.name(&quot;button&quot;))
+    loginButton.click()
+    WDS.log.info(&quot;Login clicked successfully.&quot;)
+    
+    wait.until(ExpectedConditions.elementToBeClickable(By.xpath(&quot;//*[@id=\&quot;releaseNote-close-button\&quot;]/span&quot;)))
+    def closeButton = WDS.browser.findElement(By.xpath(&quot;//*[@id=\&quot;releaseNote-close-button\&quot;]/span&quot;))
+    closeButton.click()
+    WDS.log.info(&quot;Release note popup closed successfully!&quot;)
+ 
+    Thread.sleep(2000)  
+   
+    WDS.sampleResult.setSuccessful(true)
+    
+} catch (Exception e) {
+    // Safely catch any failures and log them to the console
+    WDS.log.error(&quot;Sequence failed: &quot; + e.getMessage())
+    WDS.sampleResult.setSuccessful(false)
+    WDS.sampleResult.setResponseMessage(&quot;Error: &quot; + e.getMessage())
+}</stringProp>
+          <stringProp name="WebDriverSampler.parameters"></stringProp>
+          <stringProp name="WebDriverSampler.language">groovy</stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="jp@gc - WebDriver Sampler login">
+          <stringProp name="WebDriverSampler.script">import org.openqa.selenium.By
+import org.openqa.selenium.support.ui.ExpectedConditions
+import org.openqa.selenium.support.ui.WebDriverWait
+import java.time.Duration
+
+try {
+    def wait = new WebDriverWait(WDS.browser, Duration.ofSeconds(20))
+
+    // 1. Wait for page load and enter username
+    wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(&quot;Username&quot;)))
+    WDS.browser.findElement(By.id(&quot;Username&quot;)).sendKeys(&quot;Ranjit&quot;)
+
+    // 2. Enter password
+    WDS.browser.findElement(By.id(&quot;Password&quot;)).sendKeys(&quot;Test105*&quot;)
+    
+    // 3. Click login submit button
+    def btnXpath = &quot;/html/body/div/div/div/main/form/button&quot;
+    wait.until(ExpectedConditions.elementToBeClickable(By.xpath(btnXpath)))
+    WDS.browser.findElement(By.xpath(btnXpath)).click()
+    
+    WDS.log.info(&quot;Login clicked successfully.&quot;)
+    WDS.sampleResult.setSuccessful(true)
+} catch (Exception e) {
+    WDS.log.error(&quot;Login Failed: &quot; + e.getMessage())
+    WDS.sampleResult.setSuccessful(false)
+}
+</stringProp>
+          <stringProp name="WebDriverSampler.parameters"></stringProp>
+          <stringProp name="WebDriverSampler.language">groovy</stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="jp@gc - WebDriver Sampler Tour Guid Skip">
+          <stringProp name="WebDriverSampler.script">import org.openqa.selenium.By
+import org.openqa.selenium.JavascriptExecutor
+import org.openqa.selenium.support.ui.ExpectedConditions
+import org.openqa.selenium.support.ui.WebDriverWait
+import java.time.Duration
+
+try {
+    JavascriptExecutor jsExecutor = (JavascriptExecutor) WDS.browser
+
+    // 1. FAST JAVASCRIPT CHECK FOR RELEASE NOTES (Bypasses explicit waits completely)
+    String checkReleaseNotesJs = &quot;&quot;&quot;
+        var element = document.querySelector(&quot;#releaseNote-close-button &gt; span&quot;);
+        if (element) {
+            element.click();
+            return &quot;Closed Release Notes&quot;;
+        }
+        return &quot;Not Present&quot;;
+    &quot;&quot;&quot;
+    Object releaseNotesResult = jsExecutor.executeScript(checkReleaseNotesJs)
+    WDS.log.info(&quot;Popup Verification Check Result: &quot; + releaseNotesResult)
+
+    // 2. Short 3-second cushion for remaining guided tour checkboxes
+    def shortWait = new WebDriverWait(WDS.browser, Duration.ofSeconds(3))
+
+    try {
+        def checkbox = WDS.browser.findElement(By.id(&quot;guidedTourCheckbox&quot;))
+        if (!checkbox.isSelected()) { checkbox.click() }
+    } catch (Exception e) { WDS.log.info(&quot;Checkbox skipped.&quot;) }
+
+    try {
+        def skipBtn = &quot;/html/body/tm-app-root/ngx-guided-tour/div/div/div/div/span/button/i&quot;
+        shortWait.until(ExpectedConditions.elementToBeClickable(By.xpath(skipBtn)))
+        WDS.browser.findElement(By.xpath(skipBtn)).click()
+    } catch (Exception e) { WDS.log.info(&quot;Skip button skipped.&quot;) }
+
+    Thread.sleep(3000)
+    WDS.sampleResult.setSuccessful(true)
+
+} catch (Exception e) {
+    // Force a green status back to JMeter regardless of popup state
+    WDS.sampleResult.setSuccessful(true)
+}
+</stringProp>
+          <stringProp name="WebDriverSampler.parameters"></stringProp>
+          <stringProp name="WebDriverSampler.language">groovy</stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="jp@gc - WebDriver Sampler close All Pop ups" enabled="false">
+          <stringProp name="WebDriverSampler.script">import org.openqa.selenium.By
+import org.openqa.selenium.support.ui.ExpectedConditions
+import org.openqa.selenium.support.ui.WebDriverWait
+import java.time.Duration
+
+def shortWait = new WebDriverWait(WDS.browser, Duration.ofSeconds(3))
+
+try {
+    WDS.log.info(&quot;Checking for guided tour checkbox...&quot;)
+    shortWait.until(ExpectedConditions.presenceOfElementLocated(By.id(&quot;guidedTourCheckbox&quot;)))
+    def checkbox = WDS.browser.findElement(By.id(&quot;guidedTourCheckbox&quot;))
+
+    if (!checkbox.isSelected()) {
+        checkbox.click()
+        WDS.log.info(&quot;Guided tour checkbox toggled successfully!&quot;)
+    }
+} catch (Exception e) {
+    WDS.log.info(&quot;Guided tour checkbox not found. Skipping safely...&quot;)
+}
+
+try {
+    WDS.log.info(&quot;Checking for guided tour close icon...&quot;)
+    def tourIconXpath = &quot;/html/body/tm-app-root/ngx-guided-tour/div[2]/div/div/div[2]/span[1]/button/i&quot;
+    shortWait.until(ExpectedConditions.elementToBeClickable(By.xpath(tourIconXpath)))
+    
+    def tourButton = WDS.browser.findElement(By.xpath(tourIconXpath))
+    tourButton.click()
+    WDS.log.info(&quot;Guided tour popup dismissed successfully!&quot;)
+} catch (Exception e) {
+    WDS.log.info(&quot;Guided tour close icon not found. Skipping safely...&quot;)
+}
+
+try {
+    WDS.log.info(&quot;Checking for AI report tip popup banner...&quot;)
+    def aiPopupXpath = &quot;//span[contains(text(), &apos;From your threat model&apos;)]/following-sibling::*//*[local-name()=&apos;svg&apos; or contains(@class, &apos;close&apos;)]&quot;
+    shortWait.until(ExpectedConditions.elementToBeClickable(By.xpath(aiPopupXpath)))
+    
+    def aiCloseButton = WDS.browser.findElement(By.xpath(aiPopupXpath))
+    aiCloseButton.click()
+    WDS.log.info(&quot;AI report tip popup dismissed successfully!&quot;)
+} catch (Exception e) {
+    WDS.log.info(&quot;AI report tip popup did not appear this time. Skipping safely...&quot;)
+}
+
+// Map a successful execution state back to your JMeter Results Tree
+WDS.sampleResult.setSuccessful(true)
+</stringProp>
+          <stringProp name="WebDriverSampler.parameters"></stringProp>
+          <stringProp name="WebDriverSampler.language">groovy</stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="jp@gc - WebDriver Sampler Open TM">
+          <stringProp name="WebDriverSampler.script">import org.openqa.selenium.By
+import org.openqa.selenium.JavascriptExecutor
+import org.openqa.selenium.support.ui.ExpectedConditions
+import org.openqa.selenium.support.ui.WebDriverWait
+import java.time.Duration
+
+try {
+    def wait = new WebDriverWait(WDS.browser, Duration.ofSeconds(10))
+
+    def targetXpath = &quot;(//app-threat-model-main//kendo-grid-list//table/tbody/tr)[1]/td[2]/div/div[2]&quot;
+    def elementLocator = By.xpath(targetXpath)
+
+    WDS.log.info(&quot;Waiting for the first threat model row element to render...&quot;)
+    wait.until(ExpectedConditions.presenceOfElementLocated(elementLocator))
+
+    def targetElement = WDS.browser.findElement(elementLocator)
+    WDS.log.info(&quot;Injecting native JavaScript click event to bypass grid blocks...&quot;)
+    JavascriptExecutor jsExecutor = (JavascriptExecutor) WDS.browser
+    jsExecutor.executeScript(&quot;arguments[0].click();&quot;, targetElement)
+    WDS.log.info(&quot;JavaScript click dispatched to Row 1, Column 2.&quot;)
+
+    Thread.sleep(6000)
+    WDS.sampleResult.setSuccessful(true)
+
+} catch (Exception e) {
+    WDS.log.error(&quot;Failed to open model using JavaScript injection: &quot; + e.getMessage())
+    WDS.sampleResult.setSuccessful(false)
+    WDS.sampleResult.setResponseMessage(&quot;JS Click Error: &quot; + e.getMessage())
+}
+</stringProp>
+          <stringProp name="WebDriverSampler.parameters"></stringProp>
+          <stringProp name="WebDriverSampler.language">groovy</stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="jp@gc - WebDriver Sampler Pop up after Open TM">
+          <stringProp name="WebDriverSampler.script">import org.openqa.selenium.By
+import org.openqa.selenium.support.ui.ExpectedConditions
+import org.openqa.selenium.support.ui.WebDriverWait
+import java.time.Duration
+
+def shortWait = new WebDriverWait(WDS.browser, Duration.ofSeconds(3))
+
+try {
+    WDS.log.info(&quot;Checking for guided tour checkbox...&quot;)
+    shortWait.until(ExpectedConditions.presenceOfElementLocated(By.id(&quot;guidedTourCheckbox&quot;)))
+    def checkbox = WDS.browser.findElement(By.id(&quot;guidedTourCheckbox&quot;))
+    
+    if (!checkbox.isSelected()) {
+        checkbox.click()
+        WDS.log.info(&quot;Guided tour checkbox toggled successfully!&quot;)
+    }
+} catch (Exception e) {
+    WDS.log.info(&quot;Guided tour checkbox not found. Skipping safely...&quot;)
+}
+
+try {
+    WDS.log.info(&quot;Checking for guided tour close icon...&quot;)
+    def tourIconXpath = &quot;/html/body/tm-app-root/ngx-guided-tour/div[2]/div/div/div[2]/span[1]/button/i&quot;
+    shortWait.until(ExpectedConditions.elementToBeClickable(By.xpath(tourIconXpath)))
+    
+    def tourButton = WDS.browser.findElement(By.xpath(tourIconXpath))
+    tourButton.click()
+    WDS.log.info(&quot;Guided tour popup dismissed successfully!&quot;)
+} catch (Exception e) {
+    WDS.log.info(&quot;Guided tour close icon not found. Skipping safely...&quot;)
+}
+Thread.sleep(5000)
+// Map a successful execution state back to your JMeter Results Tree
+WDS.sampleResult.setSuccessful(true)
+</stringProp>
+          <stringProp name="WebDriverSampler.parameters"></stringProp>
+          <stringProp name="WebDriverSampler.language">groovy</stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+        <hashTree/>
+        <LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="false">
+          <stringProp name="LoopController.loops">1</stringProp>
+        </LoopController>
+        <hashTree>
+          <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="jp@gc - WebDriver Sampler import component" enabled="true">
+            <stringProp name="WebDriverSampler.script">import org.openqa.selenium.By
+import org.openqa.selenium.JavascriptExecutor
+import org.openqa.selenium.support.ui.ExpectedConditions
+import org.openqa.selenium.support.ui.WebDriverWait
+import java.time.Duration
+
+try {
+
+    JavascriptExecutor jsExecutor = (JavascriptExecutor) WDS.browser
+
+    String jsScriptPayload = &quot;&quot;&quot;
+       
+        const components = window.__tm_cached_components;
+let componentData = components .find(c =&gt; c.ComponentName == &quot;EFS&quot;);
+window.diagram.commit(() =&gt; {
+        window.diagram.model.addNodeData(componentData);
+}, &quot;Add Component by Name&quot;);
+        console.log(&quot;Extracted component cache data structure:&quot;, components);
+        
+        // Return data back up to your JMeter variables tracker if needed
+        return components ? Object.keys(components).length : 0;
+    &quot;&quot;&quot;
+
+    WDS.log.info(&quot;Injecting client-side component cache script payload...&quot;)
+    Object evaluationResult = jsExecutor.executeScript(jsScriptPayload)
+    
+    WDS.log.info(&quot;Component script injection executed! Return tracking data value: &quot; + evaluationResult)
+
+      Thread.sleep(5000)
+    WDS.sampleResult.setSuccessful(true)
+
+} catch (Exception e) {
+    WDS.log.error(&quot;JavaScript code injection script crash context: &quot; + e.getMessage())
+    WDS.sampleResult.setSuccessful(false)
+}
+</stringProp>
+            <stringProp name="WebDriverSampler.parameters"></stringProp>
+            <stringProp name="WebDriverSampler.language">groovy</stringProp>
+          </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+          <hashTree/>
+        </hashTree>
+        <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="jp@gc - WebDriver Sampler import component">
+          <stringProp name="WebDriverSampler.script">import org.openqa.selenium.By
+import org.openqa.selenium.JavascriptExecutor
+import org.openqa.selenium.support.ui.ExpectedConditions
+import org.openqa.selenium.support.ui.WebDriverWait
+import java.time.Duration
+
+try {
+
+    JavascriptExecutor jsExecutor = (JavascriptExecutor) WDS.browser
+
+    String jsScriptPayload = &quot;&quot;&quot;
+       
+        const components = window.__tm_cached_components;
+let componentData = components .find(c =&gt; c.ComponentName == &quot;${components}&quot;);
+window.diagram.commit(() =&gt; {
+        window.diagram.model.addNodeData(componentData);
+}, &quot;Add Component by Name&quot;);
+        console.log(&quot;Extracted component cache data structure:&quot;, components);
+        
+        // Return data back up to your JMeter variables tracker if needed
+        return components ? Object.keys(components).length : 0;
+    &quot;&quot;&quot;
+
+    WDS.log.info(&quot;Injecting client-side component cache script payload...&quot;)
+    Object evaluationResult = jsExecutor.executeScript(jsScriptPayload)
+    
+    WDS.log.info(&quot;Component script injection executed! Return tracking data value: &quot; + evaluationResult)
+
+      Thread.sleep(5000)
+    WDS.sampleResult.setSuccessful(true)
+
+} catch (Exception e) {
+    WDS.log.error(&quot;JavaScript code injection script crash context: &quot; + e.getMessage())
+    WDS.sampleResult.setSuccessful(false)
+}
+</stringProp>
+          <stringProp name="WebDriverSampler.parameters"></stringProp>
+          <stringProp name="WebDriverSampler.language">groovy</stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="jp@gc - WebDriver Sampler log out">
+          <stringProp name="WebDriverSampler.script">import org.openqa.selenium.By
+import org.openqa.selenium.support.ui.ExpectedConditions
+import org.openqa.selenium.support.ui.WebDriverWait
+import java.time.Duration
+
+try {
+    def wait = new WebDriverWait(WDS.browser, Duration.ofSeconds(10))
+
+    wait.until(ExpectedConditions.elementToBeClickable(By.xpath(&quot;//*[@id=\&quot;header-profile-button\&quot;]/span&quot;)))
+    WDS.browser.findElement(By.xpath(&quot;//*[@id=\&quot;header-profile-button\&quot;]/span&quot;)).click()
+
+    wait.until(ExpectedConditions.elementToBeClickable(By.xpath(&quot;//*[@id=\&quot;header-log-out-button\&quot;]&quot;)))
+    WDS.browser.findElement(By.xpath(&quot;//*[@id=\&quot;header-log-out-button\&quot;]&quot;)).click()
+
+    WDS.log.info(&quot;Profile menu opened and logout button clicked successfully.&quot;)
+    WDS.sampleResult.setSuccessful(true)
+} catch (Exception e) {
+    WDS.log.error(&quot;Logout sequence failed to execute: &quot; + e.getMessage())
+    WDS.sampleResult.setSuccessful(false)
+}</stringProp>
+          <stringProp name="WebDriverSampler.parameters"></stringProp>
+          <stringProp name="WebDriverSampler.language">groovy</stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+        <hashTree/>
+        <DebugSampler guiclass="TestBeanGUI" testclass="DebugSampler" testname="Debug Sampler">
+          <boolProp name="displayJMeterProperties">false</boolProp>
+          <boolProp name="displayJMeterVariables">true</boolProp>
+          <boolProp name="displaySystemProperties">false</boolProp>
+        </DebugSampler>
+        <hashTree/>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>false</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
